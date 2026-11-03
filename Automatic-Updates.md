@@ -26,7 +26,7 @@ Automatic updates work from the first release that includes the updater; install
 
 The updater (`comicsbot/updater.py`, Python standard library only) asks `https://api.github.com/repos/dxcufgb/DiscordComicsBot/releases/latest` for the latest published release (drafts and pre-releases are ignored) and does nothing unless its version is newer than the installed one. Otherwise it:
 
-1. downloads this system's archive (`comicsbot-X.Y.Z-linux.tar.gz` or `-windows.zip`, name compared ignoring case; for now it is `ComicsBot-X.Y.Z-...`, see [Release file names](#release-file-names) below);
+1. downloads this system's archive (`comicsbot-X.Y.Z-linux.tar.gz` or `-windows.zip`; the name is compared ignoring case);
 2. checks it against the release's `SHA256SUMS.txt`;
 3. extracts it into a new temporary folder and runs its installer.
 
@@ -65,9 +65,3 @@ A token is optional. It is only needed when the releases come from a private rep
 - It is never passed on the command line, stored apart from the bot's `.env`, sent only to `api.github.com` (the actual download is a redirect to GitHub's storage, which is fetched without it) and never logged.
 - Installs from when the repository was private keep their stored token and keep working; if GitHub refuses it (expired), the updater logs a warning and checks without it.
 - To stop using a stored token, delete the token file (see the table above: *Optional token stored in*).
-
-## Release file names
-
-Releases up to 2.3.2 named their files `ComicsBot-X.Y.Z-linux.tar.gz`, `-windows.zip`, `-setup.exe` and `SHA256SUMS`, and their updaters need exactly those names and the top folder `ComicsBot-X.Y.Z/`. GitHub treats file names that differ only in case as the same, so a release cannot carry both `comicsbot-X.Y.Z-*` and `ComicsBot-X.Y.Z-*`: for now the versioned files keep the old case (see `LEGACY_ASSETS` in `scripts/build_release.py`).
-
-An installation on 2.3.2 updates to the next release, whose installer puts in the new updater; that one finds the versioned files ignoring case and accepts the top folder `comicsbot-X.Y.Z/` or `ComicsBot-X.Y.Z/`, so a later release can switch to lowercase names without breaking it.
